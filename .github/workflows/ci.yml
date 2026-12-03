@@ -47,9 +47,12 @@ jobs:
             spec: 'cypress/e2e/{alerts-frame-windows,widgets,interactions}/**/*.cy.ts'
     steps:
       - uses: actions/checkout@v4
-      - uses: cypress-io/github-action@v6
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - uses: cypress-io/github-action@v6
+        with:
           browser: chrome
           spec: ${{ matrix.spec }}
       - uses: actions/upload-artifact@v4
