@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 8 * * 1-5' # weekdays 08:00 UTC — catches drift in the public DemoQA target
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Lint & typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+
+  cypress:
+    name: Cypress (${{ matrix.suite }})
+    needs: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: api
+            spec: 'cypress/e2e/api/**/*.cy.ts'
+          - suite: elements-forms
+            spec: 'cypress/e2e/{elements,forms}/**/*.cy.ts'
+          - suite: alerts-widgets-interactions
+            spec: 'cypress/e2e/{alerts-frame-windows,widgets,interactions}/**/*.cy.ts'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cypress-io/github-action@v6
+        with:
+          node-version: 22
+          browser: chrome
+          spec: ${{ matrix.spec }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-failures-${{ matrix.suite }}
+          path: |
+            cypress/screenshots
+            cypress/videos
+          if-no-files-found: ignore
+          retention-days: 7

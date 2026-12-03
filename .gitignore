@@ -1,5 +1,9 @@
-.DS_Store
-cypress.env.json
-cypress/downloads/
-cypress/videos/
 node_modules/
+cypress/screenshots/
+cypress/videos/
+cypress/reports/
+cypress/downloads/
+test-results.xml
+cypress.env.json
+.env
+.DS_Store

@@ -1,0 +1,17 @@
+{
+  "valid": {
+    "firstName": "Ramy",
+    "lastName": "Bezerra",
+    "email": "ramy.qa@example.com",
+    "gender": "Male",
+    "mobile": "8599999999",
+    "dateOfBirth": "15 Mar 1995",
+    "subjects": ["Maths", "Computer Science"],
+    "hobbies": ["Sports", "Music"],
+    "picture": "cypress/fixtures/sampleImage.png",
+    "address": "Rua das Flores, 100 - Fortaleza, CE",
+    "state": "NCR",
+    "city": "Delhi"
+  },
+  "invalidMobiles": ["abcdefghij"]
+}

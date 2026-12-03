@@ -1,0 +1,26 @@
+[
+  {
+    "firstName": "Ada",
+    "lastName": "Lovelace",
+    "userEmail": "ada@example.org",
+    "age": "36",
+    "salary": "7500",
+    "department": "Engineering"
+  },
+  {
+    "firstName": "Linus",
+    "lastName": "Torvalds",
+    "userEmail": "linus@example.org",
+    "age": "53",
+    "salary": "9900",
+    "department": "Kernel"
+  },
+  {
+    "firstName": "Grace",
+    "lastName": "Hopper",
+    "userEmail": "grace@example.org",
+    "age": "45",
+    "salary": "8800",
+    "department": "Compilers"
+  }
+]
